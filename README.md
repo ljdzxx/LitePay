@@ -92,8 +92,8 @@ sudo nginx -t && sudo systemctl reload nginx
 
 | 变量名 | 示例/默认值 | 说明 |
 | --- | --- | --- |
-| `LITEPAY_HOST_BIND` | `127.0.0.1:18080` | Docker 映射到宿主机的监听地址（供本机 Nginx 反代） |
-| `LITEPAY_LISTEN` | `0.0.0.0:18080` | 服务进程内部 HTTP 监听地址 |
+| `LITEPAY_HOST_BIND` | `127.0.0.1:9001` | Docker 映射到宿主机的监听地址（供本机 Nginx 反代） |
+| `LITEPAY_LISTEN` | `0.0.0.0:9001` | 服务进程内部 HTTP 监听地址 |
 | `LITEPAY_DB_PATH` | `/app/data/litepay.db` | SQLite 数据库文件路径（WAL 模式） |
 | `LITEPAY_PUBLIC_BASE_URL` | `https://litepay.jucodex.com` | 对外公网 HTTPS 基础地址 |
 | `LITEPAY_ADMIN_TOKEN` | 随机高强度字符串 | `/admin` 控制台登录密钥 |

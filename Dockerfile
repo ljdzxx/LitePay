@@ -12,5 +12,5 @@ ENV TZ=Asia/Shanghai
 WORKDIR /app
 COPY --from=builder /out/litepay /app/litepay
 VOLUME ["/app/data"]
-EXPOSE 18080
+EXPOSE 9001
 ENTRYPOINT ["/app/litepay"]

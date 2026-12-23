@@ -35,7 +35,7 @@ func Load() Config {
 	_ = LoadDotEnv(envFile)
 
 	return Config{
-		ListenAddr:             envStr("LITEPAY_LISTEN", "127.0.0.1:18080"),
+		ListenAddr:             envStr("LITEPAY_LISTEN", "127.0.0.1:9001"),
 		DBPath:                 envStr("LITEPAY_DB_PATH", "./data/litepay.db"),
 		PublicBaseURL:          strings.TrimRight(envStr("LITEPAY_PUBLIC_BASE_URL", ""), "/"),
 		AdminToken:             strings.TrimSpace(os.Getenv("LITEPAY_ADMIN_TOKEN")),
