@@ -55,7 +55,7 @@ wait_healthy() {
     local bind_addr
     bind_addr="$(grep -E '^LITEPAY_HOST_BIND=' "${SCRIPT_DIR}/.env" 2>/dev/null | tail -n1 | cut -d'=' -f2- | tr -d ' "\r' || true)"
     if [[ -z "${bind_addr}" ]]; then
-        bind_addr="127.0.0.1:18080"
+        bind_addr="127.0.0.1:9001"
     fi
     local health_url="http://${bind_addr}/healthz"
     echo "[INFO] 正在等待 LitePay 健康检查通过 (${health_url}) ..."
