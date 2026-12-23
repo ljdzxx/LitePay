@@ -94,7 +94,7 @@ sudo nginx -t && sudo systemctl reload nginx
 | --- | --- | --- |
 | `LITEPAY_HOST_BIND` | `127.0.0.1:9001` | Docker 映射到宿主机的监听地址（供本机 Nginx 反代） |
 | `LITEPAY_LISTEN` | `0.0.0.0:9001` | 服务进程内部 HTTP 监听地址 |
-| `LITEPAY_DB_PATH` | `/app/data/litepay.db` | SQLite 数据库文件路径（WAL 模式） |
+| `LITEPAY_DB_PATH` | `./data/litepay.db` | SQLite 数据库文件路径（WAL 模式） |
 | `LITEPAY_PUBLIC_BASE_URL` | `https://litepay.jucodex.com` | 对外公网 HTTPS 基础地址 |
 | `LITEPAY_ADMIN_TOKEN` | 随机高强度字符串 | `/admin` 控制台登录密钥 |
 | `LITEPAY_SECRET_KEY` | 32 位以上主密钥 | 数据库内应用私钥与商户密钥 AES-256-GCM 静态加密密钥 |

@@ -4,6 +4,9 @@ services:
     image: litepay:latest
     container_name: litepay
     restart: unless-stopped
+    extra_hosts:
+      - "localhost-jucodex:172.17.0.1"
+      - "localhost-sub2:172.17.0.1"
     env_file:
       - .env
     ports:
@@ -11,7 +14,7 @@ services:
     environment:
       TZ: "${TZ:-Asia/Shanghai}"
       LITEPAY_LISTEN: "0.0.0.0:9001"
-      LITEPAY_DB_PATH: "/app/data/litepay.db"
+      LITEPAY_DB_PATH: "./data/litepay.db"
     volumes:
       - ./data:/app/data
     healthcheck:
