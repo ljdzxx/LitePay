@@ -1,0 +1,9 @@
+data/
+*.db
+*.db-shm
+*.db-wal
+litepay.exe
+litepay
+.env
+.env.local
+

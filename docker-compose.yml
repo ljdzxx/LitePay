@@ -1,0 +1,22 @@
+services:
+  litepay:
+    build: .
+    image: litepay:latest
+    container_name: litepay
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${LITEPAY_HOST_BIND:-127.0.0.1:18080}:18080"
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      LITEPAY_LISTEN: "0.0.0.0:18080"
+      LITEPAY_DB_PATH: "/app/data/litepay.db"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:18080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
